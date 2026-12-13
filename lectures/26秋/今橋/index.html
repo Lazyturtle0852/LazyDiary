@@ -1,0 +1,133 @@
+<meta charset="utf-8">
+<title>LazyDiary</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{ color-scheme:light dark; }
+body{ margin:0; min-height:100svh; display:grid; place-items:center; padding:1.5rem;
+  background:#faf8f4; color:#2b2724; font-family:"Zen Kaku Gothic New",system-ui,sans-serif; }
+@media (prefers-color-scheme:dark){ body{ background:#16130f; color:#ece7de; } }
+.gate{ width:min(34rem,100%); text-align:center; }
+.gate form{ max-width:22rem; margin:0 auto; }
+.gate .eyebrow{ font-family:"Jost",sans-serif; font-size:.72rem; letter-spacing:.22em;
+  text-transform:uppercase; opacity:.55; }
+.gate h1{ font-weight:400; font-size:1.6rem; margin:.6rem 0 1.8rem; }
+.gate input{ width:100%; box-sizing:border-box; padding:.8rem .9rem; font-size:1rem;
+  font-family:inherit; border:1px solid currentColor; border-radius:.4rem;
+  background:transparent; color:inherit; }
+.gate button{ margin-top:.7rem; width:100%; padding:.8rem; font-family:"Jost",sans-serif;
+  letter-spacing:.1em; font-size:.85rem; border:0; border-radius:.4rem; cursor:pointer;
+  background:#2b2724; color:#faf8f4; }
+@media (prefers-color-scheme:dark){ .gate button{ background:#ece7de; color:#16130f; } }
+.gate p{ font-size:.78rem; opacity:.6; margin-top:1.4rem; line-height:1.8; }
+.err{ color:#b3402f; font-size:.82rem; min-height:1.2em; margin-top:.7rem; }
+
+/* --- しくみの説明（合言葉を入れる前に読める部分） --- */
+.how{ margin-top:3.4rem; padding-top:2.2rem; border-top:1px solid currentColor;
+  border-color:color-mix(in srgb,currentColor 18%,transparent); text-align:left; }
+.how h2{ font-weight:400; font-size:.95rem; letter-spacing:.02em; margin:0 0 1.6rem;
+  text-align:center; }
+.how ol{ list-style:none; margin:0; padding:0; counter-reset:step; }
+.how li{ counter-increment:step; position:relative; padding:0 0 1.5rem 3rem; }
+/* 番号どうしを縦線でつなぐ＝流れに見せる */
+.how li::after{ content:""; position:absolute; left:.95rem; top:2rem; bottom:0;
+  border-left:1px dashed currentColor; opacity:.22; }
+.how li:last-child::after{ display:none; }
+.how li::before{ content:counter(step); position:absolute; left:0; top:0;
+  width:1.9rem; height:1.9rem; border-radius:50%; display:grid; place-items:center;
+  font-family:"Jost",sans-serif; font-size:.85rem;
+  border:1px solid currentColor; opacity:.75; }
+.how b{ display:block; font-weight:500; font-size:.92rem; margin-bottom:.15rem; }
+.how span{ display:block; font-size:.8rem; line-height:1.85; opacity:.62; }
+.how .tag{ display:inline-block; font-family:"Jost",sans-serif; font-size:.62rem;
+  letter-spacing:.14em; text-transform:uppercase; padding:.1rem .45rem; margin-left:.45rem;
+  border-radius:.2rem; vertical-align:.12em; opacity:.55;
+  border:1px solid currentColor; }
+.how .aside{ margin:.55rem 0 0; padding:.7rem .9rem; font-size:.76rem; line-height:1.8;
+  opacity:.62; border-radius:.35rem;
+  background:color-mix(in srgb,currentColor 6%,transparent); }
+.gate .how p{ margin-top:1.8rem; text-align:center; }
+</style>
+<div class="gate">
+  <div class="eyebrow">LazyDiary</div>
+  <h1>合言葉を入力してください</h1>
+  <form id="f"><input id="pw" type="password" autocomplete="current-password" autofocus>
+  <button type="submit">ひらく</button></form>
+  <div class="err" id="e"></div>
+  <p>リンクを渡された方だけが読めるページです。<br>合言葉は書いた本人にきいてください。<br>一度入れると、この端末では30日間そのまま読めます。</p>
+
+  <section class="how">
+    <h2>手書きの日記が、ここに出るまで</h2>
+    <ol>
+      <li><b>ペンで書く<span class="tag">iPad</span></b>
+        <span>紙の手帳と同じように、GoodNotes に1日1ページ。人がやるのはここだけで、
+        以降は一切さわりません。</span></li>
+      <li><b>勝手に届く<span class="tag">Drive</span></b>
+        <span>書いたノートは Google Drive を通って、家の Mac に降りてきます。
+        スマホで撮った写真も同じ経路で合流します。</span></li>
+      <li><b>AI が読む<span class="tag">毎晩 22:30</span></b>
+        <span>Mac の中で Claude が起きて、まだ読んでいないページだけを探し、
+        手書きの文字を起こします。577ページ全部ではなく、増えた分だけ。
+        変更がなければ何もせず寝ます。</span>
+        <div class="aside">同じ日に撮った写真も自動で集めてきて、
+        本文に書かれている場面と結びつくものだけを選んで貼ります。</div></li>
+      <li><b>伏せる<span class="tag">公開版</span></b>
+        <span>そのままでは出しません。人の名前、第三者の顔が写った写真、
+        書きすぎたことを外した「公開版」を別につくります。
+        元の原文は手元にだけ残ります。</span></li>
+      <li><b>ここに出る<span class="tag">GitHub Pages</span></b>
+        <span>公開版だけがサイトになって置かれます。中身は暗号化してあるので、
+        合言葉を知っている人しか読めません。</span></li>
+    </ol>
+    <p>書く以外は全部、置いてある Mac が勝手にやっています。</p>
+  </section>
+</div>
+<script>
+const PAYLOAD = {"salt": "bGF6eWRpYXJ5obLD1OX2Bw==", "iv": "ZW9PqpAx8sT01CRk", "ct": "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", "iter": 300000};
+const KEY = "lazydiary-pw";
+const REMEMBER_DAYS = 30;   // 一度入れたら、この日数は入力し直さなくてよい
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+// 端末に合言葉を覚えておく。localStorage なのでタブやブラウザを閉じても残る。
+function remember(pw){
+  const until = Date.now() + REMEMBER_DAYS * 86400000;
+  try { localStorage.setItem(KEY, JSON.stringify({pw, until})); } catch {}
+}
+function recall(){
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch {}
+  if (!raw) { try { return sessionStorage.getItem(KEY); } catch { return null; } }
+  try {
+    const v = JSON.parse(raw);
+    if (v && v.pw && v.until > Date.now()) return v.pw;
+  } catch { return raw; }   // 旧形式（生の合言葉）も受け付ける
+  forget();
+  return null;
+}
+function forget(){
+  try { localStorage.removeItem(KEY); } catch {}
+  try { sessionStorage.removeItem(KEY); } catch {}
+}
+async function open_(pw){
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    {name:"PBKDF2", salt:b64(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:"SHA-256"},
+    base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(PAYLOAD.iv)}, key, b64(PAYLOAD.ct));
+  return new TextDecoder().decode(plain);
+}
+function show(html){ document.open(); document.write(html); document.close(); }
+document.getElementById("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const pw = document.getElementById("pw").value;
+  try { const html = await open_(pw); remember(pw); show(html); }
+  catch { document.getElementById("e").textContent = "合言葉が違うようです"; }
+});
+// 一度入れたら、ページを移ってもブラウザを閉じても、しばらくは入力し直さなくてよい
+(async () => {
+  const saved = recall();
+  if (saved) { try { show(await open_(saved)); } catch { forget(); } }
+})();
+</script>
